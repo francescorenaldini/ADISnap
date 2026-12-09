@@ -112,7 +112,7 @@ function Tour({ step, onNext, onSkip, top }) {
       <div className={`tour-pop ${below ? 'is-below' : 'is-above'}`} style={below ? { top: top + 14 } : { bottom: TAB_H + 14 }}>
         <span className="tour-arrow" style={{ left: arrowX - 16 - 9 }} />
         <div className="tour-head">
-          <span className="tour-kicker">Tutorial · {step + 1} di {TOUR.length}</span>
+          <span className="tour-kicker">{`Tutorial · ${step + 1} di ${TOUR.length}`}</span>
           {step < TOUR.length - 1 && <button className="tour-skip" onClick={onSkip}>Salta</button>}
         </div>
         <div className="tour-title">{s.title}</div>

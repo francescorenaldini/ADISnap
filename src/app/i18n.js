@@ -253,14 +253,17 @@ export function translateDom(root, lang) {
     let m = memo.get(el)
     // React перерисовал узел — запоминаем новый итальянский текст
     if (!m || (current !== m.en && current !== m.it)) {
-      m = { it: current, en: null }
+      m = { it: current, en: null, nodes: [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue) }
       memo.set(el, m)
     }
     if (lang === 'en') {
       if (m.en === null) m.en = tr(m.it) ?? m.it
       if (current !== m.en) setText(el, m.en)
     } else if (current !== m.it) {
-      setText(el, m.it)
+      // возвращаем каждому текстовому узлу его исходное значение, чтобы не сломать узлы React
+      const texts = [...el.childNodes].filter((n) => n.nodeType === 3)
+      if (texts.length === m.nodes.length) texts.forEach((n, i) => { n.nodeValue = m.nodes[i] })
+      else setText(el, m.it)
     }
   }
   for (const el of root.querySelectorAll('input[placeholder], textarea[placeholder]')) {
