@@ -324,7 +324,7 @@ export function Condividi() {
         </div>
         <div className="share-body">
           <h3 className="card-title lg">Panda</h3>
-          <div className="muted small">Snap di {ME.handle}</div>
+          <div className="muted small">{`Snap di ${ME.handle}`}</div>
           <Field label="Didascalia (opzionale)">
             <textarea value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Aggiungi un messaggio…" rows={3} maxLength={160} />
           </Field>
@@ -342,7 +342,7 @@ export function Condividi() {
 const SnapPill = ({ user }) => (
   <span className="snap-pill">
     <img src={img(user === ME.handle ? 'avatar' : 'thumb-giugiaro')} alt="" />
-    Snap di {user}
+    {`Snap di ${user}`}
   </span>
 )
 
